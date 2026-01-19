@@ -1,11 +1,28 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Professional dark palette with cerulean accents */
+  --color-void-deep: #050508;
+  --color-primary: #4a90a4;
+  --color-secondary: #2d6a7a;
+  --color-tertiary: #6ba3b5;
+  --color-accent: #8ab8c7;
+  --color-highlight: #5c9aad;
+  --color-text-bright: #f4f4f5;
+  --color-text-dim: #a1a1aa;
+  --color-panel-bg: rgba(5, 5, 8, 0.9);
+  --color-glow: #4a90a4;
+}
+
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
-  background-color: #000000;
+  color: var(--color-text-bright);
+  background-color: var(--color-void-deep);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,6 +38,8 @@
 body {
   min-height: 100vh;
   overflow-x: hidden;
+  cursor: none;
+  /* Hide default cursor for custom cursor */
 }
 
 #root {
@@ -46,4 +65,14 @@ body {
 .content-layer {
   position: relative;
   z-index: 10;
+  pointer-events: none;
+}
+
+/* Removed: .content-layer>* { pointer-events: auto; }
+   This was blocking interaction through the spacer.
+   Use explicit pointer-events-auto on interactive elements instead. */
+
+/* Utility class for smooth transitions - apply selectively */
+.smooth-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
